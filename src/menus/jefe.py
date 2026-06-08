@@ -6,7 +6,8 @@ from __future__ import annotations
 
 from src.auth import Usuario
 from src.menus.comun import encabezado, leer_opcion, limpiar, pausar
-from src.menus.jornada import menu_jornada 
+from src.menus.jornada import menu_jornada
+from src.menus.productos import menu_productos
 
 def _stub(nombre_tarea: str) -> None:
     """Muestra un mensaje temporal para las opciones en desarrollo."""
@@ -34,7 +35,7 @@ def menu_jefe(usuario: Usuario) -> None:
         if op == "1":
             menu_jornada(usuario)  
         elif op == "2":
-            _stub("CRUD de Productos (Agregar/Editar/Eliminar)")
+            menu_productos(usuario)
         elif op == "3":
             _stub("Generacion de Informes y Estadisticas")
         elif op == "0":
