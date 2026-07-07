@@ -10,6 +10,12 @@ from __future__ import annotations
 
 from src.auth import Usuario, ROL_ADMIN
 from src.menus.comun import encabezado, leer_opcion, limpiar, pausar
+from src.menus.usuarios import (
+    _seleccionar_rol,
+    _tabla_usuarios,
+    listar_usuarios,
+    menu_usuarios,
+)
 
 
 class PermisoDenegado(Exception):
@@ -22,13 +28,6 @@ def _asegurar_admin(usuario: Usuario) -> None:
         raise PermisoDenegado(
             f"Acceso denegado: el rol '{usuario.rol}' no puede entrar al menu admin."
         )
-
-
-def _stub(nombre_hu: str) -> None:
-    print()
-    print(f"  [pendiente] {nombre_hu}")
-    print("  Esta funcion la implementa otro miembro del equipo en su sprint.")
-    pausar()
 
 
 def menu_admin(usuario: Usuario) -> None:
@@ -51,9 +50,13 @@ def menu_admin(usuario: Usuario) -> None:
         _asegurar_admin(usuario)
 
         if op == "1":
-            _stub("HU13 - Gestion de usuarios CRUD (Isaias)")
+            menu_usuarios(usuario)  # HU13 - CRUD de usuarios
         elif op == "2":
-            _stub("HU13 - Listado de usuarios por rol (Isaias)")
+            # HU13 - Listado rapido de usuarios filtrado por rol.
+            rol_id = _seleccionar_rol("  Rol a listar: ")
+            if rol_id is not None:
+                _tabla_usuarios(listar_usuarios(rol_id))
+            pausar()
         elif op == "0":
             print("\n  Cerrando sesion del administrador...")
             return

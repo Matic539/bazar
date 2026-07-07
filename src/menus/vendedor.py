@@ -2,22 +2,12 @@
 Menu principal del rol Vendedor.
 HU1 - Tarea: Implementar menu principal del rol vendedor en consola.
 Autor: Matias Lopez
-
-Las opciones que aparecen son SOLO las del vendedor (NO incluye jefe ni admin).
-Las implementaciones de cada accion (HU2-HU5) las hace el resto del equipo,
-aqui dejamos los stubs para que el menu compile y se navegue.
 """
 from __future__ import annotations
 
 from src.auth import Usuario
 from src.menus.comun import encabezado, leer_opcion, limpiar, pausar
-
-
-def _stub(nombre_hu: str) -> None:
-    print()
-    print(f"  [pendiente] {nombre_hu}")
-    print("  Esta funcion la implementa otro miembro del equipo en su sprint.")
-    pausar()
+from src.menus.registrar_venta import iniciar_venta, buscar_producto_para_venta
 
 
 def menu_vendedor(usuario: Usuario) -> None:
@@ -37,13 +27,13 @@ def menu_vendedor(usuario: Usuario) -> None:
 
         op = leer_opcion({"1", "2", "3", "4", "0"})
         if op == "1":
-            _stub("HU2 - Registrar venta (Isaias)")
+            iniciar_venta(usuario)
         elif op == "2":
-            _stub("HU3 - Buscar productos (Mario)")
+            buscar_producto_para_venta()
         elif op == "3":
-            _stub("HU4 - Generar boleta (Mario)")
+            iniciar_venta(usuario, "BOLETA")   # HU4 - Generar boleta
         elif op == "4":
-            _stub("HU5 - Generar factura (Isaias)")
+            iniciar_venta(usuario, "FACTURA")  # HU5 - Generar factura
         elif op == "0":
             print("\n  Cerrando sesion del vendedor...")
             return

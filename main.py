@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import getpass
 import sys
+import os
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from src.auth import autenticar, ROL_ADMIN, ROL_JEFE, ROL_VENDEDOR
 from src.db import DBConfigError, DBConnectionError, test_connection

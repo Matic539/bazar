@@ -10,9 +10,6 @@ REQUISITOS para correr:
 
 Como correr:
     python -m tests.test_productos
-
-Las pruebas crean productos con SKU de prueba ('TST-...') y los borran al
-final, dejando la BD como estaba.
 """
 from __future__ import annotations
 

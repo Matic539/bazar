@@ -93,11 +93,17 @@ python main.py
 
 ## Como correr las pruebas
 
-```bash
-python -m tests.test_auth
-```
+Cada modulo de pruebas se corre por separado (requieren la BD creada y el seed cargado):
 
-Deberian pasar las 9 pruebas (login OK por rol, password invalido, usuario inexistente, manejo de error de conexion, etc.).
+```bash
+python -m tests.test_auth        # HU1/HU6/HU12 - login por rol
+python -m tests.test_jornada     # HU8/HU9  - apertura y cierre de dia
+python -m tests.test_productos   # HU7      - CRUD de productos
+python -m tests.test_ventas      # HU2/HU3  - registro de ventas y busqueda
+python -m tests.test_documentos  # HU4/HU5  - boletas y facturas
+python -m tests.test_informes    # HU10/HU11 - informes de ventas
+python -m tests.test_usuarios    # HU13     - gestion de usuarios
+```
 
 ---
 
@@ -118,11 +124,23 @@ bazar_app/
 │   ├── auth.py                # Autenticacion + hash SHA-256
 │   └── menus/
 │       ├── comun.py           # Helpers de UI
-│       ├── vendedor.py
-│       ├── jefe.py
-│       └── admin.py
+│       ├── vendedor.py        # Menu del vendedor
+│       ├── jefe.py            # Menu del jefe de ventas
+│       ├── admin.py           # Menu del administrador
+│       ├── jornada.py         # HU8/HU9  - abrir/cerrar dia
+│       ├── productos.py       # HU7      - CRUD de productos
+│       ├── registrar_venta.py # HU2/HU3  - carrito y busqueda
+│       ├── documentos.py      # HU4/HU5  - boletas y facturas
+│       ├── informes.py        # HU10/HU11 - informes de ventas
+│       └── usuarios.py        # HU13     - gestion de usuarios
 └── tests/
-    └── test_auth.py
+    ├── test_auth.py
+    ├── test_jornada.py
+    ├── test_productos.py
+    ├── test_ventas.py
+    ├── test_documentos.py
+    ├── test_informes.py
+    └── test_usuarios.py
 ```
 
 ---
